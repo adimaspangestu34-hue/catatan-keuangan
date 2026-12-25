@@ -1,0 +1,59 @@
+:root{--bg:#081c2c;--kaca:rgba(255,255,255,.07);--garis:rgba(255,255,255,.13);--teks:#eef7f8;--redup:#a5bfcb;--hijau:#2ee6a8;--merah:#ff6b7d;color-scheme:dark}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font:15px/1.5 'Plus Jakarta Sans',system-ui,sans-serif;color:var(--teks);min-height:100vh;background:radial-gradient(70% 45% at 15% 0,#33305f,transparent),radial-gradient(60% 60% at 0 100%,#07625a,transparent),var(--bg) fixed}
+main{max-width:1100px;margin:auto;padding:24px 20px 40px 108px;display:grid;gap:16px}
+main>*{min-width:0}
+nav{position:fixed;inset:16px auto 16px 16px;width:76px;display:flex;flex-direction:column;justify-content:center;gap:12px;background:var(--kaca);border:1px solid var(--garis);border-radius:24px;backdrop-filter:blur(14px);z-index:2}
+nav a{color:var(--teks);text-decoration:none;text-align:center;font-size:1.4rem;padding:8px 2px}
+nav span{display:block;font-size:.68rem;color:var(--redup)}
+header,.judul,.aksi{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+h1{font-size:clamp(1.7rem,4vw,2.4rem);letter-spacing:-.02em;line-height:1.2}
+h2{font-size:1rem;font-weight:600}
+header p,.kartu p,small{color:var(--redup);font-size:.82rem}
+button,input,select{font:inherit;color:var(--teks);background:var(--kaca);border:1px solid var(--garis);border-radius:12px;padding:9px 13px;min-height:44px;max-width:100%}
+button{cursor:pointer;font-weight:600}
+button:hover{border-color:var(--hijau)}
+.utama{background:var(--hijau);color:#03291d;border-color:var(--hijau)}
+:focus-visible{outline:3px solid #8fd8ff;outline-offset:2px}
+option{background:#10293b}
+.kartu{background:var(--kaca);border:1px solid var(--garis);border-radius:20px;padding:20px;min-width:0}
+.ringkas{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:14px}
+output{display:block;font-size:clamp(1.3rem,2.4vw,1.8rem);font-weight:800;margin:8px 0;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.saldo{background:radial-gradient(90% 80% at 100% 0,#1fd3a5aa,transparent 70%),linear-gradient(135deg,#123b5c,#0b5a60)}
+.saldo output{font-size:clamp(1.8rem,3.5vw,2.5rem)}
+.saldo p{color:#d5eeea}
+.masuk h2,.masuk output,.plus{color:var(--hijau)}
+.keluar h2,.keluar output,.minus{color:var(--merah)}
+.kategori{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:12px}
+.kategori:empty{display:none}
+.kategori b{display:block;font-size:1.1rem;margin:4px 0 10px}
+progress{width:100%;height:7px;accent-color:var(--merah)}
+.grafik{display:grid;grid-template-columns:1.4fr 1fr;gap:14px}
+.kanvas{position:relative;height:250px;margin-top:12px}
+#kosongDonat{position:absolute;inset:45% 0 auto;text-align:center}
+.filter{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:14px 0}
+.filter>*{width:100%;min-width:0}
+ul{list-style:none}
+li{display:grid;grid-template-columns:1fr auto auto;gap:6px 14px;align-items:center;padding:12px 0;border-top:1px solid var(--garis)}
+li>div{min-width:0;overflow-wrap:anywhere}
+li strong{font-variant-numeric:tabular-nums}
+li button{min-height:36px;padding:4px 10px;font-size:.8rem}
+li.kosong{display:block;text-align:center;color:var(--redup);padding:28px}
+dialog{margin:auto;width:min(420px,calc(100% - 24px));background:#10293b;color:var(--teks);border:1px solid var(--garis);border-radius:20px;padding:22px}
+dialog::backdrop{background:#000a;backdrop-filter:blur(4px)}
+form{display:grid;gap:12px}
+label{display:grid;gap:4px;font-size:.85rem;color:var(--redup)}
+.sr,.skip:not(:focus){position:absolute;left:-9999px}
+.skip{color:var(--teks)}
+[hidden]{display:none!important}
+@media(max-width:800px){
+ main{padding:18px 14px 96px}
+ nav{inset:auto 10px 10px;width:auto;flex-direction:row;justify-content:space-around;background:#0d2739ee;gap:0}
+ .ringkas{grid-template-columns:1fr 1fr}.saldo{grid-column:1/-1}
+ .grafik{grid-template-columns:1fr}
+ .filter{grid-template-columns:1fr 1fr}
+ li{grid-template-columns:1fr auto}li>span{grid-column:1/-1;display:flex;gap:8px;justify-content:flex-end}
+}
+@media(max-width:380px){.ringkas{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}

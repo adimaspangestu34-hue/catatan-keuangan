@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Catatan Keuangan</title>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#utama">Lewati ke konten</a>
+<nav aria-label="Menu utama">
+  <a href="#utama">⌂<span>Beranda</span></a>
+  <a href="#grafik">▥<span>Grafik</span></a>
+  <a href="#riwayat">☰<span>Riwayat</span></a>
+</nav>
+<main id="utama">
+  <header>
+    <div><h1>Catatan Keuangan</h1><p id="status" role="status">Tersimpan di perangkat ini</p></div>
+    <div class="aksi">
+      <label class="sr" for="periode">Bulan ringkasan</label><input type="month" id="periode">
+      <button id="btnAkun" hidden>Masuk</button>
+      <button id="btnTambah" class="utama">+ Tambah transaksi</button>
+    </div>
+  </header>
+
+  <section class="ringkas" aria-label="Ringkasan">
+    <article class="kartu saldo"><h2>Total saldo</h2><output id="saldo"></output><p>Dari semua transaksi</p></article>
+    <article class="kartu masuk"><h2>↓ Pemasukan</h2><output id="masuk"></output><p class="lbl"></p></article>
+    <article class="kartu keluar"><h2>↑ Pengeluaran</h2><output id="keluar"></output><p class="lbl"></p></article>
+  </section>
+
+  <section class="kategori" id="kategori" aria-label="Pengeluaran terbesar"></section>
+
+  <section class="grafik" id="grafik">
+    <article class="kartu"><h2>Pemasukan vs pengeluaran, 6 bulan</h2><div class="kanvas"><canvas id="cBar" role="img" aria-label="Grafik batang pemasukan dan pengeluaran"></canvas></div></article>
+    <article class="kartu"><h2>Pengeluaran per kategori</h2><div class="kanvas"><canvas id="cDonat" role="img" aria-label="Grafik donat pengeluaran per kategori"></canvas><p id="kosongDonat">Belum ada pengeluaran bulan ini.</p></div></article>
+  </section>
+
+  <section class="kartu" id="riwayat">
+    <div class="judul"><h2>Riwayat transaksi</h2><button id="btnCsv">Export CSV</button></div>
+    <div class="filter">
+      <input type="month" id="fBulan" aria-label="Filter bulan">
+      <select id="fJenis" aria-label="Filter jenis"><option value="">Semua jenis</option><option value="pemasukan">Pemasukan</option><option value="pengeluaran">Pengeluaran</option></select>
+      <select id="fKategori" aria-label="Filter kategori"></select>
+      <input type="search" id="fCari" placeholder="Cari keterangan" aria-label="Cari keterangan">
+    </div>
+    <ul id="daftar"></ul>
+  </section>
+</main>
+
+<dialog id="dlgTrx">
+  <form id="formTrx">
+    <h2 id="judulForm"></h2>
+    <label>Tanggal<input type="date" name="tanggal" required></label>
+    <label>Jenis<select name="jenis"><option value="pengeluaran">Pengeluaran</option><option value="pemasukan">Pemasukan</option></select></label>
+    <label>Kategori<select name="kategori"></select></label>
+    <label>Nominal (Rp)<input name="nominal" inputmode="numeric" required placeholder="1.500.000"></label>
+    <label>Keterangan<input name="keterangan" maxlength="120"></label>
+    <div class="judul"><button type="button" data-tutup>Batal</button><button class="utama">Simpan</button></div>
+  </form>
+</dialog>
+
+<dialog id="dlgAkun">
+  <form id="formAkun">
+    <h2>Masuk ke akun</h2>
+    <label>Email<input type="email" name="email" required autocomplete="email"></label>
+    <label>Kata sandi<input type="password" name="sandi" required minlength="6" autocomplete="current-password"></label>
+    <p id="pesanAkun" role="alert"></p>
+    <div class="judul"><button type="button" data-tutup>Batal</button><button value="daftar">Daftar</button><button class="utama" value="masuk">Masuk</button></div>
+  </form>
+</dialog>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+<script src="config.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
